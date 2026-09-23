@@ -17,7 +17,9 @@ body {
   font-size: 16px;
   font-weight: 400;
   background: #fafafa;
+  overflow-x:hidden;
   color: gray; }
+  
   body.menu-show {
     overflow: hidden;
     position: fixed;
@@ -1627,3 +1629,148 @@ input[type="text"] {
 .classified-column ul {
     padding-left: 20px;
 }
+
+/* =======================================================
+*
+* 	Navbar component + Responsive
+*
+* ======================================================= */
+site-navbar {
+  display: block; }
+
+.header .name,
+.header .name:hover,
+.header .name:focus {
+  text-decoration: none; }
+
+.nav-toggle {
+  display: none;
+  width: 44px;
+  height: 44px;
+  padding: 10px;
+  border: 0;
+  background: transparent;
+  cursor: pointer; }
+  .nav-toggle span {
+    display: block;
+    height: 2px;
+    margin: 5px 0;
+    background: #231F1F;
+    transition: transform 0.3s ease, opacity 0.3s ease; }
+
+.header.nav-open .nav-toggle span:nth-child(1) {
+  transform: translateY(7px) rotate(45deg); }
+.header.nav-open .nav-toggle span:nth-child(2) {
+  opacity: 0; }
+.header.nav-open .nav-toggle span:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg); }
+
+video,
+img {
+  max-width: 100%; }
+
+/* ---------- Tablet (≤ 991px): games onder elkaar ---------- */
+@media screen and (max-width: 991px) {
+  .header {
+    padding-left: 40px; }
+
+  .work-section {
+    padding: 40px 20px; }
+
+  .work-gallery {
+    flex-direction: column;
+    align-items: center; }
+
+  .work-item,
+  .work-itemm,
+  .work-item-Blender,
+  .work-item-Blender-afbeelding {
+    width: 100%;
+    max-width: 640px;
+    margin-left: auto;
+    margin-right: auto; }
+
+  .work-item-Blender-afbeelding .Big-caveman-image,
+  .work-item-frogger .Big-caveman-image,
+  .Big-caveman-image,
+  .Big-work-image {
+    width: 100%;
+    max-width: 100%;
+    height: auto; }
+
+  .work-item-frogger {
+    flex-direction: column;
+    gap: 30px; }
+
+  .work-item-frogger-text {
+    width: 100%;
+    padding-left: 0; }
+
+  .bold,
+  .boldone {
+    font-size: 140px; }
+
+  #evalopeimge {
+    margin-left: 0;
+    width: 40%; } }
+
+/* ---------- Telefoon + large telefoon (≤ 767px): hamburger ---------- */
+@media screen and (max-width: 767px) {
+  .header {
+    padding: 10px 16px;
+    flex-wrap: wrap; }
+
+  .header .name {
+    font-size: 20px; }
+
+  .nav-toggle {
+    display: block; }
+
+  .header .buttons {
+    display: none;
+    width: 100%;
+    flex-direction: column;
+    padding: 10px 0; }
+
+  .header.nav-open .buttons {
+    display: flex; }
+
+  .header .buttons a {
+    margin-left: 0;
+    padding: 12px 0;
+    border-top: 1px solid rgba(35, 31, 31, 0.1); }
+
+  .work-section {
+    padding: 20px 0; }
+
+  .bold,
+  .boldone {
+    font-size: 72px; }
+
+  .rotate {
+    display: none; }
+
+  .about-desc h2 span {
+    font-size: 36px; }
+
+  .about-desc .desc {
+    padding-left: 0; }
+
+  .intro-heading h2 {
+    font-size: 28px; }
+
+  .work-image-static,
+  .work-image-gif,
+  .work-image {
+    height: 220px; }
+
+  .classified-columns {
+    flex-direction: column;
+    gap: 0; }
+
+  .see-all-button {
+    float: none;
+    display: inline-block; }
+
+  #evalopeimge {
+    width: 60%; } }
