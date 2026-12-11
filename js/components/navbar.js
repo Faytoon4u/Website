@@ -7,10 +7,9 @@
 	'use strict';
 
 	var NAV_LINKS = [
-		{ label: 'Home', href: 'index.html' },
-		{ label: 'Projects', href: 'projects.html' },
-		// { label: 'Education', href: 'Education.html' },
-		{ label: 'Contact', href: 'index.html#colorlib-contact' }
+		{ en: 'Home', nl: 'Home', href: 'index.html' },
+		{ en: 'Projects', nl: 'Projecten', href: 'projects.html' },
+		{ en: 'Contact', nl: 'Contact', href: 'index.html#colorlib-contact' }
 	];
 
 	function currentPage() {
@@ -33,7 +32,8 @@
 					href = href.replace('index.html', '');
 				}
 				var isCurrent = href.toLowerCase() === page;
-				return '<a href="' + href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' + link.label + '</a>';
+				var label = window.siteLanguage === 'nl' ? link.nl : link.en;
+				return '<a href="' + href + '"' + (isCurrent ? ' aria-current="page"' : '') + '>' + label + '</a>';
 			}).join('');
 
 			this.innerHTML =
@@ -42,11 +42,25 @@
 					'<button class="nav-toggle" type="button" aria-label="Menu openen" aria-expanded="false" aria-controls="site-nav">' +
 						'<span></span><span></span><span></span>' +
 					'</button>' +
-					'<nav class="buttons" id="site-nav">' + links + '</nav>' +
+				'<nav class="buttons" id="site-nav">' + links +
+					'<button class="language-toggle" type="button" aria-label="' +
+						(window.siteLanguage === 'nl' ? 'Switch to English' : 'Schakel naar Nederlands') + '">' +
+						(window.siteLanguage === 'nl' ? 'English' : 'Nederlands') +
+					'</button></nav>' +
 				'</header>';
 
 			var header = this.querySelector('.header');
 			var toggle = this.querySelector('.nav-toggle');
+			var languageToggle = this.querySelector('.language-toggle');
+			languageToggle.addEventListener('click', function () {
+				var nextLanguage = window.siteLanguage === 'nl' ? 'en' : 'nl';
+				window.setSiteLanguage(nextLanguage);
+				header.querySelectorAll('.buttons a').forEach(function (link, index) {
+					link.textContent = nextLanguage === 'nl' ? NAV_LINKS[index].nl : NAV_LINKS[index].en;
+				});
+				languageToggle.textContent = nextLanguage === 'nl' ? 'English' : 'Nederlands';
+				languageToggle.setAttribute('aria-label', nextLanguage === 'nl' ? 'Switch to English' : 'Schakel naar Nederlands');
+			});
 
 			function setOpen(open) {
 				header.classList.toggle('nav-open', open);

@@ -70,6 +70,22 @@ body {
     cursor: pointer;
 }
 
+.header .buttons .language-toggle {
+    margin-left: 30px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #686767;
+    font-size: 18px;
+    font-family: 'Georgia', serif;
+    cursor: pointer;
+}
+
+.header .buttons .language-toggle:hover {
+    color: #231F1F;
+    text-decoration: underline;
+}
+
 
 
 /* Underline on hover */
@@ -139,9 +155,23 @@ body {
   margin-bottom: 30px;
 }
 
+/* Project videos need the full content width instead of the card width. */
+.work-item:has(> video) {
+  width: 100%;
+  max-width: 100%;
+}
+
+.work-item > video.Big-caveman-image,
+.work-item-Blender-afbeelding > video.Big-caveman-image {
+  display: block;
+  width: 100%;
+  max-width: 100%;
+  height: auto;
+}
+
 
 .work-item-Blender-afbeelding{
-  width: 30%;
+  width: 100%;
   position: Block;
   margin-bottom: 30px;
 }
@@ -225,20 +255,26 @@ body {
   align-items: center; /* Vertically center the content */
   margin-bottom: 30px;
   width: 100%; /* Ensure the container takes up full width */
-  gap: 120px; /* Add some space between the video and the text */
+  gap: 48px;
+}
+
+.work-item-content-frogger {
+  flex: 0 1 62%;
+  min-width: 0;
 }
 
 /* Video styling */
 .work-item-frogger .Big-caveman-image {
-  width: 125%; /* Limit the video width to 60% of the container */
-  max-width: 160%; /* Prevent the video from stretching too much */
+  width: 100%;
+  max-width: 100%;
   height: auto; /* Maintain aspect ratio */
   box-shadow: 0 0 5px rgba(0, 0, 0, 0.1); /* Optional: adds shadow around the video */
 }
 
 /* Text styling */
 .work-item-frogger-text {
-  width: 45%; /* Text container takes 35% of the width */
+  flex: 0 1 38%;
+  width: auto;
   text-align: left; /* Align the text to the left */
   padding-left: 20px; /* Space between video and text */
   
@@ -1702,6 +1738,10 @@ img {
     flex-direction: column;
     gap: 30px; }
 
+  .work-item-content-frogger {
+    flex-basis: auto;
+    width: 100%; }
+
   .work-item-frogger-text {
     width: 100%;
     padding-left: 0; }
@@ -1739,6 +1779,12 @@ img {
     margin-left: 0;
     padding: 12px 0;
     border-top: 1px solid rgba(35, 31, 31, 0.1); }
+
+  .header .buttons .language-toggle {
+    margin-left: 0;
+    padding: 12px 0;
+    border-top: 1px solid rgba(35, 31, 31, 0.1);
+    text-align: left; }
 
   .work-section {
     padding: 20px 0; }
