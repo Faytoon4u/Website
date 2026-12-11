@@ -21,16 +21,13 @@
 	<meta name="twitter:url" content="" />
 	<meta name="twitter:card" content="" />
 
-	<!-- Place favicon.ico and apple-touch-icon.png in the root directory -->
-	<link rel="shortcut icon" href="favicon.ico">
+	<link rel="icon" type="image/png" href="images/website_logo.png">
 
 	<link href="https://fonts.googleapis.com/css?family=Karla:400,700" rel="stylesheet">
 	<link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,400i,700" rel="stylesheet">
 
 	<!-- Animate.css -->
 	<link rel="stylesheet" href="css/animate.css">
-	<!-- Icomoon Icon Fonts-->
-	<link rel="stylesheet" href="css/icomoon.css">
 	<!-- Bootstrap  -->
 	<link rel="stylesheet" href="css/bootstrap.css">
 	<!-- Owl Carousel -->
@@ -51,6 +48,7 @@
 
 	<script src="js/language.js" defer></script>
 	<script src="js/components/navbar.js" defer></script>
+	<script src="js/components/project-nav.js" defer></script>
 </head>
 
 <body>
@@ -83,8 +81,8 @@
 					</div>
 
 					<div class="work-item">
-						<video class="Big-caveman-image" autoplay loop muted>
-							<source src="Videos/ProjectPlay.mp4">
+						<video class="Big-caveman-image" autoplay loop muted playsinline controls>
+							<source src="Videos/ProjectPlay.mp4" type="video/mp4">
 							Your browser does not support the video tag.
 						</video>
 					</div>
@@ -187,11 +185,7 @@
 
 	</section>
 
-
-
-
-
-
+	<project-nav></project-nav>
 
 	<footer>
 
@@ -211,8 +205,6 @@
 	<script src="js/jquery.min.js"></script>
 	<!-- jQuery Easing -->
 	<script src="js/jquery.easing.1.3.js"></script>
-	<!-- Bootstrap -->
-	<script src="js/bootstrap.min.js"></script>
 	<!-- Waypoints -->
 	<script src="js/jquery.waypoints.min.js"></script>
 	<!-- Owl Carousel -->

@@ -163,6 +163,22 @@
 	
 
 
+	var hoverVideoPreview = function() {
+		$(document).on('mouseenter focusin', '.work-item', function() {
+			var video = this.querySelector('video.work-image-gif');
+			if (!video) return;
+			video.muted = true;
+			var playPromise = video.play();
+			if (playPromise && typeof playPromise.catch === 'function') {
+				playPromise.catch(function() {});
+			}
+		}).on('mouseleave focusout', '.work-item', function() {
+			var video = this.querySelector('video.work-image-gif');
+			if (!video) return;
+			video.pause();
+		});
+	};
+
 	// Document on load.
 	$(function(){
 		fullHeight();
@@ -170,6 +186,7 @@
 		counterWayPoint();
 		contentWayPoint();
 		owlCarouselFeatureSlide();
+		hoverVideoPreview();
 	});
 
 
